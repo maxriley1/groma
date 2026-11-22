@@ -66,9 +66,10 @@
   const stores = apps.filter(inStore).length;
   $('eyebrow-lead').textContent = live ? `${live} BOARDING` : `${pending} CHECKING IN`;
   $('eyebrow-rest').textContent = `· ${apps.length} ${apps.length === 1 ? 'APP' : 'APPS'} · ${stores ? stores + ' IN STORES' : 'IOS + ANDROID PENDING'}`;
+  const storeNames = a => [a.android && a.android.state === 'live' && 'Google Play', a.ios && a.ios.state === 'live' && 'the App Store'].filter(Boolean).join(' and ');
   $('lede').textContent = stores
-    ? 'Live apps are boarding now. Some are already on the App Store and Google Play, the rest are still being built.'
-    : 'Jelly Drop is checking in for the App Store and Google Play. Play it in your browser while it waits at the gate. Terminal Tycoon lands in December.';
+    ? apps.filter(inStore).map(a => `${a.name} is now live on ${storeNames(a)}.`).join(' ') + ' Terminal Tycoon lands in December.'
+    :'Jelly Drop is checking in for the App Store and Google Play. Play it in your browser while it waits at the gate. Terminal Tycoon lands in December.';
   const scheduled = apps.filter(a => a.status === 'Building').map(a => a.name);
   if (scheduled.length) $('lede').textContent += ` Coming soon: ${scheduled.length > 1 ? scheduled.slice(0, -1).join(', ') + ' and ' + scheduled.at(-1) : scheduled[0]}.`;
 
@@ -120,7 +121,9 @@
       let k = 0;
       const storeColor = inStore(a) ? '#7fb8ff' : storePending(a) ? '#ffc84a' : '#6b7180';
       // The board has 10 flaps for a name: a longer name shows its first word ("Steady by Groma" → STEADY).
-      const boardName = a.name.length > 10 ? a.name.split(' ')[0] : a.name;
+      // A subtitle after a colon is dropped first ("Jelly Drop: Grow a King" → JELLY DROP).
+    const shortName = a.name.split(':')[0];
+    const boardName = shortName.length > 10 ? shortName.split(' ')[0] : shortName;
       [[a.gate, 2, '#f4f5f7'], [boardName, 10, '#f4f5f7'], [storeCode(a), 7, storeColor], [a.dest, 10, '#f4f5f7'], [a.version, 4, '#9aa0ad'], [st(a).label, 9, st(a).color]].forEach(([txt, n, color]) => {
         const cell = el('div', 'cell'); cell.setAttribute('aria-hidden', 'true');
         for (const ch of pad(txt, n)) {
