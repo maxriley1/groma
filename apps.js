@@ -45,7 +45,7 @@ window.APPS = [
     android: { state: 'pending', note: 'Coming December' },
     bg: 'linear-gradient(150deg,#ffb347,#e2601a)',
     ink: '#0b0c0e',
-    art: 'img/tycoon-icon.png?v=2',
+    art: 'img/tycoon-icon-v2.png',
     artFit: 'icon',
     shot: 'img/tycoon-shot.jpg',
     video: 'video/tycoon-journey.mp4',
