@@ -68,8 +68,8 @@
   $('eyebrow-rest').textContent = `· ${apps.length} ${apps.length === 1 ? 'APP' : 'APPS'} · ${stores ? stores + ' IN STORES' : 'IOS + ANDROID PENDING'}`;
   const storeNames = a => [a.android && a.android.state === 'live' && 'Google Play', a.ios && a.ios.state === 'live' && 'the App Store'].filter(Boolean).join(' and ');
   $('lede').textContent = stores
-    ? apps.filter(inStore).map(a => `${a.name} is now live on ${storeNames(a)}.`).join(' ') + ' Terminal Tycoon lands in December.'
-    :'Jelly Drop is checking in for the App Store and Google Play. Play it in your browser while it waits at the gate. Terminal Tycoon lands in December.';
+    ? apps.filter(inStore).map(a => `${a.name} is now live on ${storeNames(a)}.`).join(' ')
+    :'Jelly Drop is checking in for the App Store and Google Play. Play it in your browser while it waits at the gate.';
   const scheduled = apps.filter(a => a.status === 'Building').map(a => a.name);
   if (scheduled.length) $('lede').textContent += ` Coming soon: ${scheduled.length > 1 ? scheduled.slice(0, -1).join(', ') + ' and ' + scheduled.at(-1) : scheduled[0]}.`;
 
